@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>VANBI V3 PRO • AIM CONTROL</title>
+<style>
+:root{--red:#ff294f;--bg:#090a0f;--panel:#14151d;--muted:#9698a8;--line:#292b36}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#35111b 0,#101018 34%,#08090d 70%);color:#f6f6fb;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:520px;margin:auto;padding:18px 15px 35px}.top{display:flex;align-items:center;gap:12px;margin:10px 0 20px}
+.logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#ff355b,#7b1027);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 0 28px #ff294f55}
+h1{font-size:20px;margin:0;letter-spacing:1px;color:var(--accent2);text-shadow:0 0 12px color-mix(in srgb,var(--accent) 40%,transparent)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.hero{border:1px solid #5b2030;background:linear-gradient(135deg,#231019,#15151d 65%);padding:17px;border-radius:20px;box-shadow:0 12px 35px #0005;margin-bottom:15px}
+.herohead{display:flex;justify-content:space-between;align-items:center}.pill{font-size:11px;border:1px solid #713143;color:#ff8ba2;padding:5px 9px;border-radius:20px}
+.big{font-weight:900;font-size:24px;letter-spacing:.5px;margin:9px 0 4px}.desc{color:#b8b9c7;font-size:12px;line-height:1.5}
+.card{background:linear-gradient(145deg,#171821,#111219);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.label{font-size:14px;font-weight:700}.hint{font-size:11px;color:var(--muted);margin-top:3px}
+.toggle{width:48px;height:27px;border-radius:30px;border:0;background:#393b47;position:relative;cursor:pointer;flex:none;transition:.2s}.toggle:after{content:"";position:absolute;width:21px;height:21px;top:3px;left:3px;background:#fff;border-radius:50%;transition:.2s}.toggle.on{background:var(--red);box-shadow:0 0 14px #ff294f66}.toggle.on:after{left:24px}
+.range{width:100%;accent-color:var(--red);margin:14px 0 4px}.value{font-size:13px;color:#ff8197;font-weight:800;min-width:35px;text-align:right}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smallcard{background:#101119;border:1px solid #292b36;border-radius:14px;padding:12px}
+.smallcard label{font-size:12px;color:#c9cad4}.smallcard input{width:100%;margin-top:9px;accent-color:var(--red)}
+.btn{border:1px solid #78233a;background:linear-gradient(90deg,#d81e43,#8f1730);color:white;border-radius:13px;padding:12px 14px;font-weight:800;width:100%;margin-top:10px;cursor:pointer}
+.status{color:#8ee5b0;font-size:11px;margin-top:8px}.foot{text-align:center;color:#777988;font-size:11px;line-height:1.6;margin-top:20px}
+@keyframes pulse{0%,100%{box-shadow:0 0 10px #ff294f25}50%{box-shadow:0 0 24px #ff294f55}}
+.hero{animation:pulse 3s infinite}
+
+/* Custom theme + sparkle settings */
+:root{--accent:#ff294f;--accent2:#ff8ca5}
+body{background:radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--accent) 28%,#35111b) 0,#101018 38%,#08090d 75%)}
+.logo{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 45%,#7b1027));box-shadow:0 0 28px color-mix(in srgb,var(--accent) 35%,transparent)}
+.hero{border-color:color-mix(in srgb,var(--accent) 48%,#5b2030);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,#231019),#15151d 65%)}
+.pill{border-color:color-mix(in srgb,var(--accent) 50%,#713143);color:var(--accent2)}
+.toggle.on{background:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 45%,transparent)}
+.range,.smallcard input{accent-color:var(--accent)}
+.value{color:var(--accent2)}
+.btn{border-color:color-mix(in srgb,var(--accent) 48%,#78233a);background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#8f1730))}
+.theme-picks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.theme-pick{border:2px solid #373943;background:#171821;border-radius:12px;padding:8px 3px 7px;color:#ddd;font-size:10px;cursor:pointer;text-align:center}
+.theme-pick .dot{display:block;width:22px;height:22px;margin:0 auto 5px;border-radius:50%;background:var(--swatch);box-shadow:0 0 13px var(--swatch)}
+.theme-pick.active{border-color:var(--swatch);box-shadow:0 0 13px color-mix(in srgb,var(--swatch) 35%,transparent)}
+.color-row{display:flex;align-items:center;gap:10px;margin-top:12px;background:#101119;padding:10px;border-radius:12px}
+.color-row input[type=color]{width:44px;height:38px;padding:0;border:0;background:transparent}
+.sparkle-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.sparkle{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--accent2);box-shadow:0 0 7px var(--accent),0 0 15px var(--accent);animation:twinkle 1.8s ease-in-out infinite;opacity:0}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.25)}45%{opacity:.9;transform:scale(1)}70%{opacity:.35;transform:scale(.7)}}
+body.sparkles .sparkle-layer{display:block}body:not(.sparkles) .sparkle-layer{display:none}
+@media(prefers-reduced-motion:reduce){.sparkle{animation:none;opacity:.25}}
+
+
+.auto-rgb-status{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;background:#101119;border:1px solid var(--accent);border-radius:12px;color:var(--accent2);font-size:12px}
+.auto-rgb-status span:last-child{margin-left:auto;color:#c4c5d0;font-size:11px}
+.rgb-orb{width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:rgbPulse 1.2s infinite}
+@keyframes rgbPulse{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.2);opacity:1}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">VB</div><div><h1>VANBI V3 PRO</h1><div class="sub">AIM CONTROL • GAMING PANEL • V6</div></div></header>
+<section class="hero"><div class="herohead"><span class="pill">VIP UI • V3</span><span style="color:#ff8197;font-size:12px">● PANEL READY</span></div><div class="big">CONTROL CENTER</div><div class="desc">Bảng tùy chỉnh độ nhạy và thao tác chơi game. Các giá trị chỉ lưu trong trình duyệt, không can thiệp vào game.</div></section>
+<section class="card"><div class="row"><div><div class="label">Quick Drag Preset</div><div class="hint">Bật/tắt preset gợi ý thao tác vuốt</div></div><button class="toggle on" aria-label="Quick Drag toggle" onclick="toggle(this)"></button></div></section>
+<section class="card"><div class="row"><div><div class="label">Sensitivity Profile</div><div class="hint">Độ nhạy tổng — thông số tham khảo</div></div><span class="value" id="sensv">185</span></div><input id="general-sens" class="range" type="range" min="0" max="200" value="185" oninput="sensv.textContent=this.value;saveSettings()"><div class="hint">Kéo thanh để điều chỉnh giá trị gợi ý.</div></section>
+<section class="card"><div class="label" style="margin-bottom:12px">Scope Sensitivity</div><div class="grid">
+<div class="smallcard"><label>Red Dot <b class="value" id="rdv">180</b></label><input id="red-dot-sens" type="range" min="0" max="200" value="180" oninput="rdv.textContent=this.value;saveSettings()"></div>
+<div class="smallcard"><label>2× Scope <b class="value" id="twov">170</b></label><input id="scope2-sens" type="range" min="0" max="200" value="170" oninput="twov.textContent=this.value;saveSettings()"></div>
+<div class="smallcard"><label>4× Scope <b class="value" id="fourv">155</b></label><input id="scope4-sens" type="range" min="0" max="200" value="155" oninput="fourv.textContent=this.value;saveSettings()"></div>
+<div class="smallcard"><label>Sniper <b class="value" id="snv">95</b></label><input id="sniper-sens" type="range" min="0" max="200" value="95" oninput="snv.textContent=this.value;saveSettings()"></div>
+</div></section>
+<section class="card" id="preset-card">
+  <div class="label">⚙️ Sensitivity Presets</div>
+  <div class="hint">Chọn bộ tham khảo; các giá trị sẽ cập nhật và tự lưu.</div>
+  <div class="grid" style="margin-top:12px">
+    <button class="btn" type="button" onclick="applyPreset('balanced')">BALANCED</button>
+    <button class="btn" type="button" onclick="applyPreset('fast')">FAST</button>
+    <button class="btn" type="button" onclick="applyPreset('steady')">STEADY</button>
+    <button class="btn" type="button" onclick="applyPreset('custom')">CUSTOM / RESET</button>
+  </div>
+  <div class="status" id="preset-status">Chưa chọn preset</div>
+</section>
+<section class="card" id="drag-trainer-card">
+  <div class="row"><div><div class="label">🖐️ Drag Trainer</div><div class="hint">Đo vuốt ngay trên khu vực luyện tập của menu</div></div></div>
+  <div id="drag-zone" style="height:170px;margin-top:12px;border:1px solid var(--accent);border-radius:15px;background:#101119;display:grid;place-items:center;text-align:center;padding:10px;touch-action:none;color:var(--accent2);font-weight:800;user-select:none">
+    CHẠM & VUỐT TRONG KHU VỰC NÀY
+  </div>
+  <div id="drag-result" class="status">Chưa có thao tác</div>
+</section>
+<section class="card" id="fps-card">
+  <div class="row"><div><div class="label">📈 Menu FPS Meter</div><div class="hint">Theo dõi tốc độ render giao diện (không đo FPS game)</div></div><div id="fps-display" class="value">-- FPS</div></div>
+</section>
+<section class="card" id="autosave-card">
+  <div class="row"><div><div class="label">💾 Auto Save</div><div class="hint">Tự lưu các thanh chỉnh vào bộ nhớ trình duyệt</div></div><button id="autosave-toggle" class="toggle on" aria-label="Auto Save toggle" onclick="setAutoSave(this.classList.toggle('on'))"></button></div>
+  <div class="status" id="autosave-status">Auto Save đang bật</div>
+</section>
+<section class="card"><div class="row"><div><div class="label">HUD / Fire Button Notes</div><div class="hint">Hiện gợi ý bố trí nút thao tác</div></div><button class="toggle" onclick="toggle(this);document.getElementById('hud').hidden=!document.getElementById('hud').hidden"></button></div><div id="hud" hidden class="desc" style="margin-top:12px">• Chọn vị trí nút bắn thuận ngón cái/ngón trỏ.<br>• Thử kích thước nút trong phòng tập.<br>• Điều chỉnh HUD từng bước nhỏ, giữ bố cục ổn định vài trận.</div></section>
+<section class="card"><div class="row"><div><div class="label">Motion / Visual Effects</div><div class="hint">Hiệu ứng giao diện panel</div></div><button class="toggle on" onclick="toggle(this);document.querySelector('.hero').style.animation=this.classList.contains('on')?'pulse 3s infinite':'none'"></button></div></section>
+<section class="card"><div class="row"><div><div class="label">Aimlockredy</div><div class="hint">Công tắc trạng thái trong panel demo</div></div><button class="toggle" onclick="toggle(this);saveExtra()" aria-label="Aimlockredy toggle"></button></div></section>
+<section class="card"><div class="row"><div><div class="label">Aimconttrol</div><div class="hint">Mở/đóng bảng điều khiển phụ</div></div><button class="toggle" onclick="toggle(this);document.getElementById('aimcontrol-extra').hidden=!document.getElementById('aimcontrol-extra').hidden;saveExtra()" aria-label="Aimconttrol toggle"></button></div><div id="aimcontrol-extra" hidden class="desc" style="margin-top:12px">Bảng phụ demo: dùng để tổ chức các thiết lập hiển thị và thao tác thủ công. Không điều khiển hoặc can thiệp vào game.</div></section>
+<section class="card"><div class="row"><div><div class="label">Vanbisensitivity</div><div class="hint">Thanh chỉnh riêng của mục sensitivity</div></div><span class="value" id="vanbisv">165</span></div><input id="vanbis-range" class="range" type="range" min="0" max="200" value="165" oninput="vanbisv.textContent=this.value;saveExtra()"></section>
+<section class="card"><div class="label">Phiên bản</div><div class="big" style="font-size:18px">ĐƯỢC TẠO BỞI VANBIVER3</div><div class="desc">VANBI V3 PRO • AIM CONTROL • UI BUILD 6.0</div></section>
+
+<section class="card" id="theme-card"><div class="row"><div><div class="label">🌈 AUTO RGB SPARKLE</div><div class="hint">Tự chuyển màu cầu vồng liên tục — không cần chọn màu</div></div><button id="sparkle-toggle" class="toggle on" aria-label="Sparkle toggle" onclick="setSparkles(this.classList.toggle('on'))"></button></div>
+<div class="auto-rgb-status"><span class="rgb-orb"></span><b>RGB AUTO COLOR</b><span>Đang tự đổi màu</span></div>
+<div class="hint" style="margin-top:9px">Màu menu, viền, nút, thanh điều chỉnh và hiệu ứng ánh sáng tự đổi màu liên tục.</div></section>
+<div class="sparkle-layer" id="sparkle-layer" aria-hidden="true"></div>
+
+<button class="btn" onclick="saveSettings(true)">SAVE PANEL SETTINGS</button><div class="status" id="status"></div>
+<div class="foot">VANBI V3 PRO • UI DEMO<br>Không tự tác động Free Fire/Free Fire MAX, không có aimlock/aimbot. Các cài đặt lưu cục bộ trên trình duyệt.</div>
+</div>
+<script>
+
+const VB_PRESETS={
+  balanced:{general:180,redDot:175,scope2:165,scope4:150,sniper:100},
+  fast:{general:195,redDot:190,scope2:180,scope4:165,sniper:110},
+  steady:{general:165,redDot:160,scope2:150,scope4:135,sniper:85}
+};
+function applyPreset(name){
+  if(name==='custom'){
+    const d={general:185,redDot:180,scope2:170,scope4:155,sniper:95};
+    setSensitivityValues(d);
+    document.getElementById('preset-status').textContent='Đã đặt lại mức Custom mặc định.';
+  }else{
+    setSensitivityValues(VB_PRESETS[name]);
+    document.getElementById('preset-status').textContent='Đã áp dụng preset '+name.toUpperCase()+'. Đây là mức tham khảo.';
+  }
+  saveSettings();
+}
+function setSensitivityValues(v){
+  const entries=[['general-sens','sensv',v.general],['red-dot-sens','rdv',v.redDot],['scope2-sens','twov',v.scope2],['scope4-sens','fourv',v.scope4],['sniper-sens','snv',v.sniper]];
+  entries.forEach(([inputId,labelId,value])=>{
+    const input=document.getElementById(inputId),label=document.getElementById(labelId);
+    if(input)input.value=value;
+    if(label)label.textContent=value;
+  });
+}
+function setAutoSave(enabled){
+  document.getElementById('autosave-toggle').classList.toggle('on',enabled);
+  localStorage.setItem('vanbiAutoSave',enabled?'1':'0');
+  document.getElementById('autosave-status').textContent=enabled?'Auto Save đang bật':'Auto Save đang tắt';
+  if(enabled)saveSettings();
+}
+function startMenuFPS(target){
+  let last=performance.now(),frames=0;
+  function loop(now){
+    frames++;
+    if(now-last>=1000){
+      target.textContent=Math.round(frames*1000/(now-last))+' FPS';
+      frames=0;last=now;
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+function setupDragTrainer(element){
+  let start=null;
+  element.addEventListener('pointerdown',e=>{
+    start={x:e.clientX,y:e.clientY,t:performance.now()};
+    element.setPointerCapture?.(e.pointerId);
+    element.textContent='ĐANG ĐO VUỐT…';
+  });
+  element.addEventListener('pointerup',e=>{
+    if(!start)return;
+    const dx=e.clientX-start.x,dy=e.clientY-start.y;
+    const dist=Math.hypot(dx,dy),ms=Math.max(1,performance.now()-start.t);
+    const speed=dist/ms*1000;
+    document.getElementById('drag-result').textContent=
+      `Vuốt ${dist.toFixed(0)} px • ${speed.toFixed(0)} px/s • ${ms.toFixed(0)} ms`;
+    element.textContent='CHẠM & VUỐT TRONG KHU VỰC NÀY';
+    start=null;
+  });
+  element.addEventListener('pointercancel',()=>{start=null;element.textContent='CHẠM & VUỐT TRONG KHU VỰC NÀY';});
+}
+
+function toggle(el){el.classList.toggle('on')}
+function hexRgb(hex){let h=hex.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function applyTheme(hex,btn){document.documentElement.style.setProperty('--accent',hex);let [r,g,b]=hexRgb(hex);let lighter='#'+[r,g,b].map(v=>Math.min(255,Math.round(v+((255-v)*.42))).toString(16).padStart(2,'0')).join('');document.documentElement.style.setProperty('--accent2',lighter)} 
+function autoRgb(){let hue=(Date.now()/55)%360;let hex=hslToHex(hue,100,58);applyTheme(hex,null)}
+function hslToHex(h,s,l){s/=100;l/=100;let c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}return '#'+[r,g,b].map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('')}
+function setSparkles(enabled){document.body.classList.toggle('sparkles',enabled);let btn=document.getElementById('sparkle-toggle');btn.classList.toggle('on',enabled);localStorage.setItem('vanbiSparkles',enabled?'1':'0')}
+function buildSparkles(){let layer=document.getElementById('sparkle-layer');for(let i=0;i<34;i++){let sp=document.createElement('i');sp.className='sparkle';sp.style.left=(Math.random()*100)+'%';sp.style.top=(Math.random()*100)+'%';sp.style.animationDelay=(Math.random()*2.3)+'s';sp.style.animationDuration=(1.2+Math.random()*1.8)+'s';layer.appendChild(sp)}}
+
+function saveExtra(){let extras={aimlockredy:document.querySelector('[aria-label="Aimlockredy toggle"]').classList.contains('on'),aimconttrol:document.querySelector('[aria-label="Aimconttrol toggle"]').classList.contains('on'),vanbisensitivity:document.getElementById('vanbis-range').value};localStorage.setItem('vanbiV3extra',JSON.stringify(extras))}
+function saveSettings(force=false){const enabled=localStorage.getItem('vanbiAutoSave')!=='0';if(!enabled&&!force)return;const values={sensitivity:document.getElementById('general-sens').value,redDot:document.getElementById('red-dot-sens').value,scope2:document.getElementById('scope2-sens').value,scope4:document.getElementById('scope4-sens').value,sniper:document.getElementById('sniper-sens').value};localStorage.setItem('vanbiV3',JSON.stringify(values));saveExtra();document.getElementById('status').textContent='Đã lưu thông số trên trình duyệt này.'}
+window.addEventListener('load',()=>{let s=localStorage.getItem('vanbiV3');if(s){try{let o=JSON.parse(s);document.querySelector('.range').value=o.sensitivity;sensv.textContent=o.sensitivity;rdv.textContent=o.redDot;twov.textContent=o.scope2;fourv.textContent=o.scope4;snv.textContent=o.sniper;document.querySelectorAll('.smallcard input')[0].value=o.redDot;document.querySelectorAll('.smallcard input')[1].value=o.scope2;document.querySelectorAll('.smallcard input')[2].value=o.scope4;document.querySelectorAll('.smallcard input')[3].value=o.sniper}catch(e){}}let ex=localStorage.getItem('vanbiV3extra');if(ex){try{let x=JSON.parse(ex);if(x.aimlockredy)document.querySelector('[aria-label=\"Aimlockredy toggle\"]').classList.add('on');if(x.aimconttrol){document.querySelector('[aria-label=\"Aimconttrol toggle\"]').classList.add('on');document.getElementById('aimcontrol-extra').hidden=false}document.getElementById('vanbis-range').value=x.vanbisensitivity||165;vanbisv.textContent=document.getElementById('vanbis-range').value}catch(e){}}autoRgb();setInterval(autoRgb,60);let sparkleSaved=localStorage.getItem('vanbiSparkles');setSparkles(sparkleSaved!=='0');buildSparkles();let autos=localStorage.getItem('vanbiAutoSave');setAutoSave(autos!=='0');setupDragTrainer(document.getElementById('drag-zone'));startMenuFPS(document.getElementById('fps-display'));});
+</script>
+</body>
+</html>
